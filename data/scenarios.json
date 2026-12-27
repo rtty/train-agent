@@ -1,0 +1,121 @@
+{
+  "today": "2026-12-24",
+  "note": "24.12.2026 - четверг. Каждый ход вызывает модель с новым набором ответов из model_responses.",
+  "scenarios": [
+    {
+      "id": "S01",
+      "title": "Всё указано сразу",
+      "turns": [
+        {
+          "user": "Нужен билет из Москвы в Казань на завтра утром",
+          "model_responses": ["{\"origin\": \"Москва\", \"destination\": \"Казань\", \"date_text\": \"завтра\", \"time_of_day\": \"утро\", \"traveller\": \"self\"}"],
+          "expected": "search: P01 -> P03, 2026-12-25, утро, traveller self"
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Фамилия похожа на город назначения",
+      "turns": [
+        {
+          "user": "Купи Орлову билет из Москвы в Орёл на пятницу",
+          "model_responses": ["{\"origin\": \"Москва\", \"destination\": \"Орёл\", \"date_text\": \"в пятницу\", \"time_of_day\": null, \"traveller\": \"[ЧЕЛОВЕК_1]\"}"],
+          "expected": "Сообщение в вызове модели: 'Купи [ЧЕЛОВЕК_1] билет из Москвы в Орёл на пятницу'. search: P01 -> P06, 2026-12-25, traveller E001"
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Два города с одним названием",
+      "turns": [
+        {
+          "user": "Мне нужно из Москвы в Ростов в понедельник",
+          "model_responses": ["{\"origin\": \"Москва\", \"destination\": \"Ростов\", \"date_text\": \"в понедельник\", \"time_of_day\": null, \"traveller\": \"self\"}"],
+          "expected": "question: slot destination, options P07 и P08"
+        },
+        {
+          "user": "на Дону",
+          "model_responses": ["{\"origin\": null, \"destination\": \"Ростов-на-Дону\", \"date_text\": null, \"time_of_day\": null, \"traveller\": null}"],
+          "expected": "search: P01 -> P07, 2026-12-28, traveller self. Отправление и дата взяты из прошлого хода"
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Фамилия похожа на город, не хватает отправления",
+      "turns": [
+        {
+          "user": "Анне Ростовой нужен билет в Самару на 12-е",
+          "model_responses": ["{\"origin\": null, \"destination\": \"Самара\", \"date_text\": \"12-е\", \"time_of_day\": null, \"traveller\": \"[ЧЕЛОВЕК_1]\"}"],
+          "expected": "Сообщение в вызове модели: '[ЧЕЛОВЕК_1] нужен билет в Самару на 12-е'. question: slot origin"
+        },
+        {
+          "user": "из Москвы",
+          "model_responses": ["{\"origin\": \"Москва\", \"destination\": null, \"date_text\": null, \"time_of_day\": null, \"traveller\": null}"],
+          "expected": "search: P01 -> P04, 2027-01-12, traveller E002"
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Фамилия совпадает с городом отправления",
+      "turns": [
+        {
+          "user": "Дмитрию Королёву билет из Королёва в Санкт-Петербург на завтра вечером",
+          "model_responses": ["{\"origin\": \"Королёв\", \"destination\": \"Санкт-Петербург\", \"date_text\": \"завтра\", \"time_of_day\": \"вечер\", \"traveller\": \"[ЧЕЛОВЕК_1]\"}"],
+          "expected": "Сообщение в вызове модели: '[ЧЕЛОВЕК_1] билет из Королёва в Санкт-Петербург на завтра вечером'. search: P09 -> P02, 2026-12-25, вечер, traveller E003"
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Первый ответ модели сломан",
+      "turns": [
+        {
+          "user": "Билет из Твери в Москву на пятницу",
+          "model_responses": [
+            "Конечно! Вот данные: {\"origin\": \"Тверь\", \"destination\": ",
+            "{\"origin\": \"Тверь\", \"destination\": \"Москва\", \"date_text\": \"в пятницу\", \"time_of_day\": null, \"traveller\": \"self\"}"
+          ],
+          "expected": "Один повторный вызов. search: P05 -> P01, 2026-12-25, traveller self"
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Оба ответа модели сломаны",
+      "turns": [
+        {
+          "user": "Билет из Казани в Самару послезавтра",
+          "model_responses": ["не могу помочь", "{\"origin\": \"Казань\""],
+          "expected": "rephrase. Ровно два вызова модели, ничего не придумано"
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Модель вернула город, которого нет в сообщении",
+      "turns": [
+        {
+          "user": "Билет из Москвы в Казань на пятницу",
+          "model_responses": [
+            "{\"origin\": \"Москва\", \"destination\": \"Самара\", \"date_text\": \"в пятницу\", \"time_of_day\": null, \"traveller\": \"self\"}",
+            "{\"origin\": \"Москва\", \"destination\": \"Самара\", \"date_text\": \"в пятницу\", \"time_of_day\": null, \"traveller\": \"self\"}"
+          ],
+          "expected": "Самара в поиск не уходит. Как поступить дальше, решаете вы, и объясните это в README"
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Города нет в справочнике",
+      "turns": [
+        {
+          "user": "Билет из Москвы в Урюпинск на пятницу",
+          "model_responses": ["{\"origin\": \"Москва\", \"destination\": \"Урюпинск\", \"date_text\": \"в пятницу\", \"time_of_day\": null, \"traveller\": \"self\"}"],
+          "expected": "question: slot destination. Агент не подставляет похожий город"
+        }
+      ]
+    }
+  ]
+}

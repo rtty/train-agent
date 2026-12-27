@@ -1,0 +1,51 @@
+self_words = ["я", "мне", "меня", "себе", "себя"]
+recipient = ["для"]
+# the author travels together with someone: one ticket per request, so ask
+together = ["и я", "я и", "и мне", "мне и"]
+self_recipient = ["для меня", "для себя", "билет мне", "мне билет", "билет себе", "себе билет", "еду я", "я еду", "поеду я", "я поеду"]
+# words that introduce someone else as the passenger
+send_verbs = ["отправь", "отправьте", "отправить", "посади", "посадите", "посадить"]
+passenger_markers = ["для", "на", "билет", "билеты"]
+other_pronouns = ["нам", "нас", "ему", "ей", "им", "его", "ее", "их"]
+# "еду к маме" is a destination, not a passenger
+visiting_prepositions = ["к", "ко", "с", "со", "у", "о", "об"]
+ambiguous_prepositions = ["от", "через"]
+alternatives = ["или", "либо"]
+city_qualifiers = ["г", "город", "города"]
+generic_geo = ["на", "в", "область", "край", "республика", "город"]
+
+weekdays = ["понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье"]
+months = [
+  "январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь",
+]
+date_fillers = ["в", "во", "на", "к", "числа", "число"]
+unsupported_modifiers = ["следующий", "прошлый"]
+relative_prepositions = ["через"]
+any_time = ["любое", "неважно", "без разницы", "все равно"]
+
+[relative_days]
+"сегодня" = 0
+"завтра" = 1
+"послезавтра" = 2
+
+# allowed singular cases exclude durations like "два дня"
+[time_of_day]
+"утро" = ["nomn", "accs", "ablt", "gent", "datv"]
+"день" = ["nomn", "accs", "ablt"]
+"вечер" = ["nomn", "accs", "ablt", "gent", "datv"]
+"ночь" = ["nomn", "accs", "ablt", "gent", "datv"]
+
+[route]
+origin = ["из", "от", "с", "со"]
+destination = ["в", "во", "до"]
+via = ["через"]
+locative = ["в", "во"]
+
+# cases that distinguish cities from surnames
+[city_cases]
+"через" = ["accs"]
+"из" = ["gent"]
+"до" = ["gent"]
+"в" = ["accs", "loct"]
+"во" = ["accs", "loct"]
+"на" = ["accs"]

@@ -1,0 +1,7 @@
+[
+  {"id": "E001", "last_name": "Орлов", "first_name": "Пётр", "middle_name": "Ильич"},
+  {"id": "E002", "last_name": "Ростова", "first_name": "Анна", "middle_name": "Сергеевна"},
+  {"id": "E003", "last_name": "Королёв", "first_name": "Дмитрий", "middle_name": "Андреевич"},
+  {"id": "E004", "last_name": "Пушкин", "first_name": "Олег", "middle_name": "Викторович"},
+  {"id": "E005", "last_name": "Иванова", "first_name": "Мария", "middle_name": "Петровна"}
+]
